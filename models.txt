@@ -1,0 +1,3 @@
+geond.tech/models/v1.2/WMT/baseline.pt
+geond.tech/models/gradmod/WMT/gradmodbest.pt
+geond.tech/models/gradmod/WMT/gradmodfinal.pt
