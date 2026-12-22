@@ -89,7 +89,7 @@ python eval_bleu.py \
 ### gradmod-best
 
 ```bash
-python eval_bleu.py \
+python gradmod-eval_bleu.py \
     --ckpt gradmodbest.pt \
     --config configs/baseline.yaml \
     --src data/test.en --ref data/test.fr
@@ -98,7 +98,7 @@ python eval_bleu.py \
 ### gradmod-final
 
 ```bash
-python eval_bleu.py \
+python gradmod-eval_bleu.py \
     --ckpt gradmodfinal.pt \
     --config configs/baseline.yaml \
     --src data/test.en --ref data/test.fr
