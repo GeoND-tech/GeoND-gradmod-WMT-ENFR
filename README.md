@@ -31,6 +31,18 @@ This is the model that we trained using the same code, with the exception that w
 
 This is the model that was trained using the modification to the gradients. We are reporting 2 models, gradmod-best and gradmod-final. The model gradmod-best has the best Validation BLEU of 30.87, however, this happened on step 570108 of 600000, before the model could benefit from the lowest learning rate values. As a result, while it has the best Validation BLEU of 30.87, it performs slightly worse than our baseline in the Test BLEU metric, where it scores 35.17. The model gradmod-final is the model at the end of the training, it achieves the second best Validation BLEU of 30.84 and the best Test BLEU of 35.68. Note that this is higher even than the original. Our baseline also achieved its best performance on the final model, we therefore consider the early peak of gradmod-best an outlier.
 
+You may notice the following code snippet:
+```
+class LinearCompatibilityWrapper(torch.nn.Linear):
+  def __init__(self, in_features, out_features, bias = True, device = None, dtype = None, alpha = 5., beta = 0.1, gamma = 1.0):
+    super(LinearCompatibilityWrapper, self).__init__(in_features, out_features, bias = bias, device = device, dtype = dtype)
+    self.register_buffer("alpha", torch.tensor(alpha))
+    self.register_buffer("beta", torch.tensor(beta))
+    self.register_buffer("gamma", torch.tensor(gamma))
+torch.nn.Linear = LinearCompatibilityWrapper
+```
+this is because the modification is configured using the parameters ```alpha```, ```beta``` and ```gamma``` and the stored models include their values. This snippet makes sure that the models are loaded correctly.
+
 # Testing the models
 
 ## Requirements
